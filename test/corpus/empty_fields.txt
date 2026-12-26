@@ -1,0 +1,38 @@
+================================
+TSV empty fields
+:language(tsv)
+================================
+	a		b	
+		
+1		2
+--------------------------------
+
+(document
+  (row (field (text)) (field (text)) (field (text)) (field (text)) (field (text)))
+  (row (field (text)) (field (text)) (field (text)))
+  (row (field (number)) (field (text)) (field (number))))
+
+
+================================
+CSV trailing and leading empty fields
+:language(csv)
+================================
+a,
+,b
+--------------------------------
+
+(document
+  (row (field (text)) (field (text)))
+  (row (field (text)) (field (text))))
+
+
+================================
+Quoted field with a separator and a line break
+:language(csv)
+================================
+"a,b","c
+d ""e"""
+--------------------------------
+
+(document
+  (row (field (text)) (field (text))))

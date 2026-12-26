@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "1.2.0",
+    "version": "0.1.0",
     "license": "MIT",
     "authors": [
       {
@@ -9,7 +9,7 @@
     ],
     "description": "CSV, PSV, TSV grammars for tree-sitter",
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-csv"
+      "repository": "https://github.com/grammar-grove/tree-sitter-csv"
     }
   },
   "grammars": [
@@ -18,42 +18,30 @@
       "scope": "source.csv",
       "path": "csv",
       "injection-regex": "^(csv)$",
-      "file-types": [
-        "csv"
-      ],
+      "file-types": ["csv"],
       "highlights": "csv/queries/highlights.scm",
-      "injections": "csv/queries/injections.scm",
-      "external-files": [
-        "common/define-grammar.js"
-      ]
+      "external-files": ["common/define-grammar.js"],
+      "camelcase": "Csv"
     },
     {
       "name": "psv",
       "scope": "source.psv",
       "path": "psv",
       "injection-regex": "^(psv)$",
-      "file-types": [
-        "psv"
-      ],
+      "file-types": ["psv"],
       "highlights": "psv/queries/highlights.scm",
-      "injections": "psv/queries/injections.scm",
-      "external-files": [
-        "common/define-grammar.js"
-      ]
+      "external-files": ["common/define-grammar.js"],
+      "camelcase": "Psv"
     },
     {
       "name": "tsv",
       "scope": "source.tsv",
       "path": "tsv",
       "injection-regex": "^(tsv)$",
-      "file-types": [
-        "tsv"
-      ],
+      "file-types": ["tsv"],
       "highlights": "tsv/queries/highlights.scm",
-      "injections": "tsv/queries/injections.scm",
-      "external-files": [
-        "common/define-grammar.js"
-      ]
+      "external-files": ["common/define-grammar.js"],
+      "camelcase": "Tsv"
     }
   ]
 }

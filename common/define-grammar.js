@@ -23,22 +23,19 @@ module.exports = function defineGrammar(dialect, separator) {
   return grammar({
     name: dialect,
 
+    // A tab separates TSV fields, so it cannot be skipped as whitespace there. ~keep
+    extras: (_) => [separator === "\t" ? /[ \f\v\r\n]/ : /\s/],
+
     rules: {
-      document: $ => seq(
-        repeat(seq($.row, /\r|\r\n|\n/)),
-        optional($.row),
-      ),
+      document: ($) => seq(repeat(seq($.row, /\r|\r\n|\n/)), optional($.row)),
 
-      row: $ => seq($.field, repeat(seq(separator, $.field))),
-      field: $ => choice($.text, $.number, $.float, $.boolean),
+      row: ($) => seq($.field, repeat(seq(separator, $.field))),
+      field: ($) => choice($.text, $.number, $.float, $.boolean),
 
-      number: _ => choice(/-?\d+/, /-?0[xX][0-9a-fA-F]+/),
-      float: _ => choice(/-?\d*\.\d+/, /-?\d+\.\d*/),
-      boolean: _ => choice('true', 'false'),
-      text: _ => token(choice(
-        new RegExp(`[^${separator}\\r\\n]*`),
-        seq('"', repeat(choice(/[^"]/, '""')), '"'),
-      )),
+      number: (_) => choice(/-?\d+/, /-?0[xX][0-9a-fA-F]+/),
+      float: (_) => choice(/-?\d*\.\d+/, /-?\d+\.\d*/),
+      boolean: (_) => choice("true", "false"),
+      text: (_) => token(choice(new RegExp(`[^${separator}\\r\\n]*`), seq('"', repeat(choice(/[^"]/, '""')), '"'))),
     },
   });
 };

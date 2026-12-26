@@ -1,57 +1,17 @@
 name: CI
-
 on:
   push:
-    branches: [ master ]
+    branches: [main]
   pull_request:
-    branches: [ master ]
   workflow_dispatch:
-
-concurrency:
-  group: ${{github.workflow}}-${{github.ref}}
-  cancel-in-progress: true
-
+permissions:
+  contents: read
 jobs:
-  test:
-    name: Test parsers
-    runs-on: ${{matrix.os}}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-    steps:
-      - name: Set up repository
-        uses: actions/checkout@v5
-
-      - name: Set up tree-sitter
-        uses: tree-sitter/setup-action@v2
-        with:
-          install-lib: false
-
-      - name: Run tests
-        uses: tree-sitter/parser-test-action@v3
-
-  query:
-    name: Validate queries
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        parser: [csv, psv, tsv]
-    steps:
-      - name: Set up repository
-        uses: actions/checkout@v5
-
-      - name: Set up tree-sitter
-        uses: tree-sitter/setup-action@v2
-        with:
-          install-lib: false
-
-      - name: Build parser
-        run: tree-sitter build ${{matrix.parser}} -o ${{matrix.parser}}.so
-
-      - name: Set up ts_query_ls
-        run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
-
-      - name: Check queries
-        run: ./ts_query_ls check ${{matrix.parser}}/queries/
+  grammar:
+    uses: grammar-grove/.github/.github/workflows/grammar-ci.yml@main
+  release:
+    needs: grammar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: grammar-grove/.github/.github/workflows/grammar-release.yml@main
